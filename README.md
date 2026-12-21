@@ -2,6 +2,9 @@
 
 [Paper (PDF)](paper/consecutive-squares.pdf) · [Statement](Challenge.lean) · [Lean proof](Solution.lean) · [Provenance](formalization.yaml) · [Original question](https://mathoverflow.net/questions/332294) · [Left to Solve submission](https://github.com/lefttosolve2/open-math-agents/pull/331009)
 
+<p align="center"><img src="paper/block.png" width="420" alt="A block of 25 consecutive sizes, 46 to 70, with pale gaps along the edges"></p>
+<p align="center"><sub>One building block: every size from 46 to 70 appears once. The pale gaps are later filled with smaller squares.</sub></p>
+
 Take exactly one square of each side length from 1 through *n*. Bernardo Recamán Santos asked whether, for some *n* greater than two, these squares can be split into at least two groups, each containing at least two squares and each tiling a rectangle.
 
 **Yes, for every sufficiently large *n*.** The proof gives no practical estimate of the smallest example.
