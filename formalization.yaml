@@ -36,6 +36,13 @@ sources:
     relationship: background
     id: "https://www.squaring.net/sq/ss/spss/spss.html"
     note: "Source of the square templates used in the finite certificates."
+related_formalizations:
+  - id: "https://github.com/Sinity/open-math-agents/blob/402aad08b2d43f25131dde5879e257a6815d5022/statements/mo-332294.lean"
+    relationship: builds-on
+    note: "max-otc's Left to Solve statement of mo-332294. The definition of Tiles and the existential statement are reused verbatim in Challenge.lean, with the import replaced by its text."
+  - id: "https://github.com/Sinity/open-math-agents/blob/402aad08b2d43f25131dde5879e257a6815d5022/proofs/mo-332294.lean"
+    relationship: adapts
+    note: "Sinity's earlier single-file proof, which passed the Left to Solve checker (PR lefttosolve2/open-math-agents#331009). This repository ports it to Lean and Mathlib 4.37.1, splits statement from proof and exposes PartitionAt."
 status:
   scope: >-
     The full eventual-existence theorem with real coordinates, as stated in
