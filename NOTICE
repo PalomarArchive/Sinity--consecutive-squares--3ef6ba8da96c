@@ -16,3 +16,10 @@ definitions, and adapts the proof to Lean and Mathlib 4.37.1.
 
 The geometric input to the finite template checks comes from Stuart Anderson's
 catalogues of simple perfect squared squares, orders 27, 28 and 29.
+
+The whole repository, including the paper, is licensed under the Apache
+License, Version 2.0. The author also makes the paper
+(paper/consecutive-squares.tex and .pdf) available under the Creative Commons
+Attribution 4.0 International licence (CC BY 4.0),
+https://creativecommons.org/licenses/by/4.0/. This is an additional permission;
+the Apache License applies to these files as well.

@@ -1,82 +1,154 @@
-% Consecutive squares in disjoint rectangles. Compile twice with pdfLaTeX.
-% Fonts: TeX Gyre Pagella (newpx), Source Sans Pro. No external figures or shell escape.
 \documentclass[11pt,a4paper]{article}
+\makeatletter
+% sinity-paper.sty: shared style of the Sinity mathematics papers. 2026-12-22.
+% Plain pdfLaTeX, two runs. Fonts: newpx (Pagella), Source Sans Pro, both in TeX Live.
+% Usage: \documentclass[11pt,a4paper]{article} \usepackage{sinity-paper}
+% See README.md beside this file for the commands. `inline.py` makes one self-contained .tex file.
+% --- reproducible PDF
 \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
 \ifdefined\pdftrailerid\pdftrailerid{}\fi
 \ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
 \usepackage[T1]{fontenc}
 \usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
-\usepackage{amsmath}
+\usepackage{amsmath,amssymb}
 \usepackage{newpxtext,newpxmath}
-% Select the T1 family directly. No LY1 encoding is required.
-\makeatletter
-\newcommand*{\SourceSansPro@scale}{0.94}
-\makeatother
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
 \renewcommand*{\sfdefault}{SourceSansPro-TLF}
 \usepackage{microtype}
-\usepackage{tikz,fancyhdr,needspace}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
 \usepackage[unicode,hidelinks]{hyperref}
-
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
 \definecolor{ink}{HTML}{152B38}
 \definecolor{bodyink}{HTML}{17232B}
 \definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
 \definecolor{muted}{HTML}{4B626B}
 \definecolor{thinrule}{HTML}{B9CDCC}
-\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
-  pdfauthor={Sinity, OpenAI Codex and Claude},pdftitle={Consecutive squares in disjoint rectangles},
-  pdfsubject={A partition theorem for consecutive square sizes},
-  pdfkeywords={squared rectangles, perfect dissections, Fibonacci numbers}}
-\urlstyle{same}
-\definecolor{lacquer}{HTML}{994925}
-\definecolor{warm}{HTML}{F9E5D8}
 \definecolor{sea}{HTML}{D9EFEB}
 \definecolor{paper}{HTML}{F0F5F5}
-\newcommand{\pmark}{\hfill\textcolor{jade}{$\blacksquare$}}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4.2pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{1.5em}
-\setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}
-\setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
 \renewcommand{\baselinestretch}{1.04}
-\clubpenalty=10000
-\widowpenalty=10000
-\displaywidowpenalty=10000
-\brokenpenalty=7500
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
 \raggedbottom
+% --- small building blocks
 \newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
 \newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
 \newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\color{jade}\smallcapline{DISCRETE GEOMETRY}}
-\fancyhead[R]{\masthead{Consecutive squares in disjoint rectangles}}
-\fancyfoot[L]{\masthead{\hyperref[cert]{Finite certificates}\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}21 December 2026}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\@flinks\slashsep\@pdate}}
 \fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
-\renewcommand{\headrulewidth}{.4pt}
-\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
-\fancypagestyle{opening}{
-  \fancyhead[L]{\color{jade}\smallcapline{TILINGS}}
-  \fancyhead[R]{\masthead{21 December 2026}}
-  \fancyfoot[L]{\masthead{\hyperref[cert]{Finite certificates}\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}\hyperref[transfer]{Moving a square}}}
-}
-
-\makeatletter
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
 \renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
   {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
-\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
-\makeatother
-\newcommand{\parttitle}[2]{%
-  \Needspace{7\baselineskip}\par\addvspace{16pt}%
-  \phantomsection\pdfbookmark[1]{#2}{sec:#1}%
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
   {\color{ink}\fontsize{18}{22}\selectfont\bfseries
   \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
-  \nobreak\vspace{1.5pt}\nobreak}
-\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
 \newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
   \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
-
-
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+\makeatother
+\hypersetup{pdftitle={Consecutive squares in disjoint rectangles},pdfsubject={A partition theorem for consecutive square sizes},pdfkeywords={squared rectangles, perfect dissections, Fibonacci numbers}}
+\field{TILINGS}\version{}\paperdate{21 December 2026}
+\shorttitle{Consecutive squares in disjoint rectangles}
+\footlinks{\hyperref[cert]{Finite certificates}\slashsep\hyperref[transfer]{Moving a square}}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\N}{\mathbb N}
 \newcommand{\floor}[1]{\lfloor#1\rfloor}
@@ -86,30 +158,16 @@
 \newcommand{\F}{F}
 \newcommand{\R}{\mathcal R}
 \newcommand{\C}{\mathcal C}
-\newcommand{\stitle}[2]{\clearpage\parttitle{#1}{#2}}
-\newcommand{\point}[1]{\par\smallskip{\sffamily\bfseries\color{jade}#1}\enspace}
-\newcommand{\captext}[2]{\par\vspace{3pt}{\small\sffamily\color{muted}\textcolor{jade}{\bfseries #1}\enspace #2\par}\vspace{3pt}}
-\newcommand{\lead}[1]{\par\noindent{\color{ink}\bfseries #1}\enspace}
-\newcommand{\eqrefx}[1]{\textcolor{jade}{(#1)}}
+\newcommand{\point}[1]{\lead{#1}}
 \begin{document}
-\color{bodyink}
-\thispagestyle{opening}
-\pdfbookmark[0]{Consecutive squares in disjoint rectangles}{title}
-{\fontsize{30}{34}\selectfont\bfseries\color{ink}Consecutive squares\\[-1pt]in disjoint rectangles\par}
-\vspace{6pt}
-{\large Sinity\quad\textcolor{thinrule}{/}\quad OpenAI Codex\quad\textcolor{thinrule}{/}\quad Claude\par}
-{\color{muted}\small Directed by Sinity. AI systems developed the proof, computations and text.\par}
-\vspace{8pt}
-\hairline
-\vspace{9pt}
-
+\papertitle{Consecutive squares\\in disjoint rectangles}{Directed by Sinity. OpenAI Codex and Claude developed the proof, computations and text.}
 Take one square of each side length $1,2,\dots,n$. Can they be divided into
 two or more groups so that each group tiles a rectangle and no group is a
-singleton? Bernardo Recamán Santos asked this question in 2019~[1].
+singleton? Bernardo Recamán Santos asked this question in 2019~\cite{1}.
 
-\lead{Theorem.} For every sufficiently large integer $n$, such a partition exists.
+\thmbox{THEOREM}{For every sufficiently large integer $n$, such a partition exists.
 The rectangles and all the squares can be placed with integer vertices and
-parallel axes.
+parallel axes.}
 
 \begin{center}
 \begin{tikzpicture}[x=1mm,y=1mm]
@@ -189,7 +247,7 @@ parallel axes.
 \node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{9.8}{10.8}\selectfont] at (68.6713,68.6713) {50};
 \end{tikzpicture}
 \end{center}
-\captext{A block of 25 sizes.}{The dark squares use every side from 46 to 70
+\figcaption{1}{A block of 25 sizes. The dark squares use every side from 46 to 70
 once. Pale rectangles show the boundary gaps. The two interior colours follow
 the ranking rules of Section~3. This small example illustrates the geometry only.}
 
@@ -214,10 +272,10 @@ was taken shrinks by one square and is still a rectangle.
 \subsection*{Two ingredients}
 
 We use the following assertions together. The construction and proofs occupy
-Sections~6--13. In the second assertion $Q$ and $U$ are the very same
-modulus and set used in the first.
+Sections~6--13. In the second assertion $Q$ and $U$ are the
+modulus and set of the first.
 
-\lead{Donors.} There are three perfectly tiled rectangles of pairwise coprime
+\stmt{DONORS} There are three perfectly tiled rectangles of pairwise coprime
 widths $W_1,W_2,W_3$. Each has 97 tiles, all of side strictly less than its
 width. Mark each tile side and also the width of each rectangle. There is
 a fixed modulus $Q$ and a nonempty set $U\subseteq\Z/Q\Z$ such that the
@@ -228,7 +286,7 @@ a fixed modulus $Q$ and a nonempty set $U\subseteq\Z/Q\Z$ such that the
 are pairwise disjoint as $s$ ranges over these marks, including those
 from different rectangles.
 
-\lead{Weighted tiling lemma.} Fix $K\ge1$ and $\eps>0$. For every sufficiently
+\stmt{WEIGHTED TILING LEMMA} Fix $K\ge1$ and $\eps>0$. For every sufficiently
 large $N$, take any family of at most $N^{0.95}$ integer rectangles with
 both dimensions in $[N/K,KN]$. Give each rectangle an integer weight in
 $[1,K]$. They admit simultaneous dissections into squares whose sides $x$
@@ -242,7 +300,7 @@ rectangle is bounded by a fixed power of $\log N$.
 
 \point{How the two fit together.} The first assertion lets us reserve the
 label $W_i t$ for every available multiplier $t$ in the specified residue
-classes. The second lets us design new tilings using precisely the kind of
+classes. The second lets us design new tilings using the kind of
 labels that the first assertion makes movable. The weights will be the
 three widths. They need not be equal, so distinctness must hold \emph{after}
 multiplying by the weights.
@@ -525,7 +583,7 @@ about the centre. Their sides are comparable to $n$ since $x<T=o(n)$.
 \node[anchor=center,inner sep=0pt,text=ink,font=\sffamily\fontsize{9}{10}\selectfont] at (108.701,-4.500) {A board for a missing size};
 \end{tikzpicture}
 \end{center}
-\captext{A transfer.}{The upper part at left is the first certified donor,
+\figcaption{2}{A transfer. The upper part at left is the first certified donor,
 drawn to scale. Its bottom square can move into a gap on another board.
 The pinwheel at right is schematic. Only the central tile uses a new label.}
 
@@ -628,14 +686,17 @@ palette from the beginning, taking a template whenever its numbers for
 this $j$ avoid all used numbers. Add them immediately to the used set
 and stop the scan once 33 templates have been taken. The accompanying
 integer checker verifies the following counts.
-\[
-\begin{array}{c|rrr}
-   \text{Palette}&0&1&2\\ \hline
-   \text{Templates available}&76&76&75\\
-   \text{Templates taken per group}&33&33&33\\
-   \text{Distinct numbers after 40 groups}&36\,077&36\,085&36\,121
-\end{array}
-\]
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Palette & 0 & 1 & 2\\
+\midrule
+Templates available & 76 & 76 & 75\\
+Templates taken per group & 33 & 33 & 33\\
+Distinct numbers after 40 groups & 36\,077 & 36\,085 & 36\,121\\
+\bottomrule
+\end{tabular}
+\end{center}
 The checker clears all denominators by the same product of widths within
 each palette. It also checks the placement of every tile directly.
 
@@ -680,7 +741,7 @@ fixed $m$ and $M=o(W)$, so all lengths are positive.
 Let $X$ be the shorter side. Below a fixed large cutoff, tile with unit
 squares. Above it, choose four distinct primes between $X^{1/5}$ and
 $2X^{1/5}$, each congruent to $1$ modulo $Q$. This is possible by the
-prime number theorem in fixed arithmetic progressions~[4]. Split both
+prime number theorem in fixed arithmetic progressions~\cite{4}. Split both
 dimensions by (6) with these four primes. Their product is $O(X^{4/5})$.
 
 In cell $(i,j)$ both dimensions are divisible by the product $G$ of the
@@ -788,7 +849,7 @@ Each refinement uses $O_a(P^h)$ squares.
 
 \stitle{11}{Which words can collide?}
 
-We use the primitive divisor theorem for Fibonacci numbers~[3]. For every
+We use the primitive divisor theorem for Fibonacci numbers~\cite{3}. For every
 $j>12$ there is a prime dividing $F_j$ that divides no earlier positive-index
 Fibonacci number. By strong divisibility, it divides $F_i$ precisely when
 $j\mid i$. For $j>B$ this prime is greater than 2010, by the first-index
@@ -815,7 +876,7 @@ indices of different layers are disjoint, all large ordinary indices
 agree layer by layer. The small ordinary indices, including zero, were
 recorded in the flags. Those flags also record the copy numbers, so
 the two paths reach the same final parent. Section~7 then identifies
-the very same tile.
+the same tile.
 
 \subsection*{Between two refinements}
 
@@ -884,7 +945,7 @@ give the bottom coordinate.\pmark
 
 The three donor rectangles were found by solving electrical networks
 on triangulated grids with unit conductances. Their construction history
-is dispensable. The file \texttt{picture-unit-tiles.txt} gives each
+is dispensable. The file \lean{picture-unit-tiles.txt} gives each
 width, height and tile count, followed by triples of left coordinate,
 bottom coordinate and side. The checker verifies containment, disjoint
 interiors, equality of areas, distinct sides, the strict width bounds
@@ -906,32 +967,28 @@ The remaining case follows by symmetry. This proves (4).\pmark
 
 \subsection*{Reproduction and attribution}
 
-Run \texttt{python3 verify.py} beside the two coordinate files.
-The square templates in \texttt{astra-pattern-tiles.txt} include their
-source orders and pages~[2]. Only the prime widths specified in
+Run \lean{python3 verify.py} beside the two coordinate files.
+The square templates in \lean{astra-pattern-tiles.txt} include their
+source orders and pages~\cite{2}. Only the prime widths specified in
 Section~7 are used. All finite checks use exact integers.
 
 The Lean theorem \href{https://github.com/Sinity/open-math-agents/blob/402aad08b2d43f25131dde5879e257a6815d5022/proofs/mo-332294.lean\#L7385}{\texttt{Consecutive.all\_large}} proves eventual existence.
 It uses integer coordinates cast to reals, different auxiliary parameters
-and elementary alternatives to [3] and [4]. The coordinate checker alone
+and elementary alternatives to \cite{3} and \cite{4}. The coordinate checker alone
 verifies only the finite data. Sinity
 directed the project. OpenAI Codex and Anthropic Claude developed the
 construction and arguments. Codex produced the Lean formalization,
 checker, figures and manuscript.
 
-\subsection*{Sources}
-{\small
-\entry{1}{B.~Recamán Santos, \href{https://mathoverflow.net/questions/332294}{Tiling rectangles using all squares of sides
-1, 2, 3, \ldots, $n$}, MathOverflow, 2019.}
-\entry{2}{S.~E.~Anderson, \emph{Simple perfect squared squares}, orders
+\references
+\bibentry{1}{B.~Recamán Santos, \href{https://mathoverflow.net/questions/332294}{\emph{Tiling rectangles using all squares of sides
+1, 2, 3, \ldots, $n$}}, MathOverflow, 2019.}
+\bibentry{2}{S.~E.~Anderson, \emph{Simple perfect squared squares}, orders
 \href{https://www.squaring.net/sq/ss/spss/o27/spsso27.pdf}{27},
 \href{https://www.squaring.net/sq/ss/spss/o28/spsso28.pdf}{28} and
 \href{https://www.squaring.net/sq/ss/spss/o29/spsso29.pdf}{29}.}
-\entry{3}{M.~Yabuta, \href{https://www.fq.math.ca/Scanned/39-5/yabuta.pdf}{A simple proof of Carmichael's theorem on primitive divisors},
-\emph{Fibonacci Quart.} \textbf{39}(5) (2001), 439--443, \href{https://doi.org/10.1080/00150517.2001.12428701}{doi:10.1080/00150517.2001.12428701}.}
-\entry{4}{K.~S.~Kedlaya, \href{https://kskedlaya.org/ant/chap-primes-in-ap.html}{Primes in arithmetic progressions},
-\emph{Notes on analytic number theory}.}
-}
-
-\label{lastpage}
+\bibentry{3}{M.~Yabuta, \href{https://www.fq.math.ca/Scanned/39-5/yabuta.pdf}{\emph{A simple proof of Carmichael's theorem on primitive divisors}},
+Fibonacci Quart. \textbf{39}(5) (2001), 439--443, \href{https://doi.org/10.1080/00150517.2001.12428701}{doi:10.1080/00150517.2001.12428701}.}
+\bibentry{4}{K.~S.~Kedlaya, \href{https://kskedlaya.org/ant/chap-primes-in-ap.html}{\emph{Primes in arithmetic progressions}},
+in: Notes on analytic number theory.}
 \end{document}

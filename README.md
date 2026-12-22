@@ -2,12 +2,15 @@
 
 [Paper (PDF)](paper/consecutive-squares.pdf) · [Statement](Challenge.lean) · [Lean proof](Solution.lean) · [Provenance](formalization.yaml) · [Original question](https://mathoverflow.net/questions/332294) · [Left to Solve submission](https://github.com/lefttosolve2/open-math-agents/pull/331009)
 
-<p align="center"><img src="paper/block.png" width="420" alt="A block of 25 consecutive sizes, 46 to 70, with pale gaps along the edges"></p>
-<p align="center"><sub>One building block: every size from 46 to 70 appears once. The pale gaps are later filled with smaller squares.</sub></p>
+[Hexagon 2612.05604](https://hexagonmath.org/2612.05604) · [Diderot](https://projectdiderot.com/papers/de4ef3ee-3abe-47b6-969a-f8d2bcb3fb62). The PDF in this repository has a newer layout. Its content is the same as that of the version on Hexagon and Diderot.
 
 Take exactly one square of each side length from 1 through *n*. Bernardo Recamán Santos asked whether, for some *n* greater than two, these squares can be split into at least two groups, each containing at least two squares and each tiling a rectangle.
 
-**Yes, for every sufficiently large *n*.** The proof gives no practical estimate of the smallest example.
+**Yes, for every sufficiently large *n*.** The proof is checked in Lean. It gives no practical estimate of the smallest example.
+
+<p align="center"><img src="paper/block.svg" width="420" alt="A block of 25 squares of consecutive sizes, 46 to 70, with pale gaps along the edges"></p>
+
+One building block: every size from 46 to 70 appears once. The pale gaps are later filled with smaller squares.
 
 ## How the construction works
 
@@ -35,4 +38,4 @@ Comparator accepted the solution locally with the Lean kernel, con-ron and NanoD
 - Square templates come from Stuart Anderson's catalogues of simple perfect squared squares, orders 27, 28 and 29.
 - Sinity directed the project. OpenAI Codex (GPT-6.3 Astra) and Anthropic Claude (Fable 5.2) developed the mathematics; Codex agents produced the Lean proof, checker, text and figures. No human mathematical review is claimed, and no claim of historical priority is made.
 
-Licensed under Apache-2.0; see `LICENSE` and `NOTICE`. The paper is CC BY 4.0.
+The whole repository, including the paper, is licensed under Apache-2.0 (`LICENSE`). The paper is also available under CC BY 4.0 (`NOTICE`).
