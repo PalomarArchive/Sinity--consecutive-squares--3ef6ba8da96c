@@ -1,8 +1,8 @@
 # Consecutive squares in disjoint rectangles
 
-[Paper (PDF)](paper/consecutive-squares.pdf) · [Statement](Challenge.lean) · [Lean proof](Solution.lean) · [Provenance](formalization.yaml) · [Original question](https://mathoverflow.net/questions/332294) · [Left to Solve submission](https://github.com/lefttosolve2/open-math-agents/pull/331009)
+[Paper, version 2 (PDF)](paper/consecutive-squares.pdf) · [Statement](Challenge.lean) · [Lean proof](Solution.lean) · [Provenance](formalization.yaml) · [Original question](https://mathoverflow.net/questions/332294) · [Left to Solve submission](https://github.com/lefttosolve2/open-math-agents/pull/331009)
 
-[Hexagon 2612.05604](https://hexagonmath.org/2612.05604) · [Diderot](https://projectdiderot.com/papers/de4ef3ee-3abe-47b6-969a-f8d2bcb3fb62). The PDF in this repository has a newer layout. Its content is the same as that of the version on Hexagon and Diderot.
+[Hexagon 2612.05604](https://hexagonmath.org/2612.05604) · [Diderot](https://projectdiderot.com/papers/de4ef3ee-3abe-47b6-969a-f8d2bcb3fb62). Version 2 of the paper prints the proof that Lean checks. The first version cited two theorems from the literature that the proof does not need.
 
 Take exactly one square of each side length from 1 through *n*. Bernardo Recamán Santos asked whether, for some *n* greater than two, these squares can be split into at least two groups, each containing at least two squares and each tiling a rectangle.
 
@@ -30,12 +30,14 @@ lake env comparator comparator.json   # or the Palomar submission workflow
 
 Comparator accepted the solution locally with the Lean kernel, con-ron and NanoDa, using only `propext`, `Classical.choice` and `Quot.sound`. The single-file version of the same proof also passed the [Left to Solve checker](https://github.com/lefttosolve2/open-math-agents/actions/runs/50759479981).
 
-`python3 paper/verify.py` independently checks the finite inputs (square templates and donor rectangles) with exact integers and the standard library only.
+Sections 8 to 12 of the paper follow the Lean proof and use its constants. They need neither primes in arithmetic progressions nor primitive divisors. A remark at the end of Section 12 sketches what these two theorems would add; it is not in Lean.
+
+`python3 paper/verify.py` independently checks the finite inputs with exact integers and the standard library only: the square templates, the three donor rectangles, and the separation conditions of Sections 7 and 13. For Section 7 it checks the 66 templates per palette used in the proof, and also a second, greedy choice that the proof does not need. It ends with `All finite checks passed.`
 
 ## Sources and contributions
 
 - Bernardo Recamán Santos posed the question in 2019. The definition of `Tiles` and the existential statement are max-otc's Left to Solve formalization.
 - Square templates come from Stuart Anderson's catalogues of simple perfect squared squares, orders 27, 28 and 29.
-- Sinity directed the project. OpenAI Codex (GPT-6.3 Astra) and Anthropic Claude (Fable 5.2) developed the mathematics; Codex agents produced the Lean proof, checker, text and figures. No human mathematical review is claimed, and no claim of historical priority is made.
+- Sinity directed the project. OpenAI Codex (GPT-6.3 Astra) and Anthropic Claude (Fable 5.2) developed the mathematics; Codex agents produced the Lean proof, the checker, the first version of the text and Figures 1 and 2. Claude (Opus 5.6) rewrote Sections 8 to 12 after the Lean proof, revised Sections 1 and 4 to 7, extended the checker and drew Figure 3. No human mathematical review is claimed, and no claim of historical priority is made.
 
 The whole repository, including the paper, is licensed under Apache-2.0 (`LICENSE`). The paper is also available under CC BY 4.0 (`NOTICE`).

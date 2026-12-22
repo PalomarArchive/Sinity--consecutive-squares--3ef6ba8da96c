@@ -63,13 +63,16 @@ automation:
   spend_usd: "Subscription usage, cost not separately measured."
   notes: >-
     Sinity directed the project. AI agents developed the mathematics, the Lean
-    proof and the exposition.
+    proof and the exposition. Anthropic Claude Opus 5.6 rewrote Sections 8 to 12
+    of the paper after the Lean proof for version 2.
 fidelity:
   divergences: >-
     None in the formal statement relative to the Left to Solve formalization.
-    The paper's intermediate estimates differ from the Lean proof: the paper
-    cites a prime distribution theorem and a primitive divisor theorem where
-    Lean uses elementary counting and divisibility arguments.
+    Version 2 of the paper follows the Lean proof in Sections 8 to 12, with the
+    same constants. Its argument for choosing moduli uses probability where
+    Lean uses weights, and Sections 2 to 5 differ from Lean in bookkeeping. A
+    remark at the end of Section 12, which cites a prime distribution theorem
+    and a primitive divisor theorem, is not in Lean and not used in the proof.
 review:
   status: agent-reviewed
   reviewers: ["OpenAI Codex agents", "Anthropic Claude agents"]

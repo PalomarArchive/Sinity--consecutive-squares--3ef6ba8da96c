@@ -52,6 +52,51 @@ def boards(name, square):
         yield w, sides
 
 
+# The choice used in the proof and in Lean (Templates.pick). For each palette, 33 template
+# numbers for the group j = 0 and 33 others for every group j >= 1. Templates are numbered
+# from 0 in file order, counting only the 227 with prime width between 200 and 2010.
+CHOICE = [
+    ([
+      3, 9, 12, 18, 33, 45, 51, 54, 72, 75, 78, 90, 108, 114, 117, 141, 156, 159, 165,
+      168, 171, 174, 177, 180, 183, 186, 189, 192, 195, 198, 201, 204, 207],
+     [
+      0, 6, 15, 21, 24, 27, 30, 42, 48, 57, 60, 63, 66, 81, 84, 87, 93, 96, 99, 102,
+      105, 111, 120, 123, 126, 129, 132, 135, 144, 147, 150, 153, 162]),
+    ([
+      1, 4, 7, 10, 13, 22, 37, 40, 43, 67, 73, 82, 88, 91, 97, 109, 118, 139, 172, 175,
+      178, 181, 187, 190, 193, 196, 199, 202, 205, 208, 211, 214, 217],
+     [
+      16, 19, 28, 31, 34, 49, 55, 58, 61, 64, 70, 76, 79, 85, 94, 106, 112, 115, 121,
+      124, 127, 130, 133, 136, 142, 145, 148, 151, 157, 160, 163, 166, 169]),
+    ([
+      11, 17, 26, 32, 35, 44, 47, 53, 65, 83, 89, 125, 131, 137, 140, 143, 146, 152,
+      167, 170, 173, 176, 179, 182, 185, 188, 191, 194, 197, 200, 203, 206, 209],
+     [
+      2, 8, 14, 20, 29, 38, 41, 50, 56, 59, 62, 68, 77, 80, 86, 92, 95, 98, 101, 104,
+      107, 110, 113, 116, 119, 122, 128, 134, 149, 155, 158, 161, 164]),
+]
+
+
+def check_choice(fib, templates):
+    """All numbers c F_(3j+1) with j < 40 differ, for the 33 + 33 fixed templates."""
+    for k, (first, later) in enumerate(CHOICE):
+        require(len(first) == len(later) == 33 and len(set(first + later)) == 66,
+                f"palette {k}: templates are not 33 + 33 different ones")
+        require(all(i % 3 == k for i in first + later), f"palette {k}: foreign template")
+        require(all(gcd(templates[i][0], fib[3*j+1]) == 1
+                    for i in first + later for j in range(40)),
+                f"palette {k}: a width shares a factor with a Fibonacci number")
+        denominator = prod(templates[i][0] for i in first + later)
+        used, count = set(), 0
+        for j in range(40):
+            for i in first if j == 0 else later:
+                w, sides = templates[i]
+                used.update(s * (denominator // w) * fib[3*j+1] for s in sides)
+                count += len(sides)
+        require(len(used) == count, f"palette {k}: repeated number")
+        print(f"Choice {k}: 33 + 33 templates, 40 groups, {count} distinct numbers")
+
+
 def check_palettes(fib):
     squares = list(boards("astra-pattern-tiles.txt", square=True))
     require(len(squares) == 283, "wrong square count")
@@ -60,6 +105,7 @@ def check_palettes(fib):
     require(len(templates) == len({w for w, sides in templates}) == 227,
             "expected 227 distinct prime widths")
     require(fib[60] > 2010**2, "insufficient separation beyond round 39")
+    check_choice(fib, templates)
 
     for k, expected in enumerate((36077, 36085, 36121)):
         palette = templates[k::3]
