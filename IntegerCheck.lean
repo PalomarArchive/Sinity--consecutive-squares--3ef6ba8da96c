@@ -13,7 +13,8 @@ namespace ConsecutiveInteger
 open Finset
 
 /-- The squares with side lengths in `S` tile some rectangle `[0,a] x [0,b]`, and the corner
-`(x i, y i)` of each square has integer coordinates. -/
+`(x i, y i)` of each square has integer coordinates. The squares lie in the rectangle, do not overlap
+and have its total area, so they cover it. -/
 def Tiles (S : Finset ℕ) : Prop :=
   ∃ (a b : ℕ) (x y : ℕ → ℕ), 0 < a ∧ 0 < b ∧
     (∀ i ∈ S, x i + i ≤ a ∧ y i + i ≤ b) ∧
