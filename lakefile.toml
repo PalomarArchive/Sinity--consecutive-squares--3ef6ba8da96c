@@ -1,6 +1,6 @@
 name = "ConsecutiveSquares"
 version = "0.1.0"
-defaultTargets = ["Challenge", "Solution"]
+defaultTargets = ["Challenge", "Solution", "Integer", "IntegerCheck"]
 
 [[require]]
 name = "mathlib"
@@ -14,4 +14,12 @@ roots = ["Challenge"]
 [[lean_lib]]
 name = "Solution"
 roots = ["Solution"]
+
+[[lean_lib]]
+name = "Integer"
+roots = ["Integer"]
+
+[[lean_lib]]
+name = "IntegerCheck"
+roots = ["IntegerCheck"]
 

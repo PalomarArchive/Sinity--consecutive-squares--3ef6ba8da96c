@@ -46,7 +46,8 @@ related_formalizations:
 status:
   scope: >-
     The full eventual-existence theorem with real coordinates, as stated in
-    Challenge.lean, together with its specialization to the catalogue question.
+    Challenge.lean, together with its specialization to the catalogue question,
+    and the same theorem with natural-number coordinates (IntegerCheck.lean).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -87,5 +88,9 @@ alignment:
     - source: "MathOverflow 332294, existence for some n > 2"
       lean: "OMA.solution"
       module: "Solution"
+      status: proved
+    - source: "paper, Theorem, with integer vertices"
+      lean: "ConsecutiveInteger.all_large"
+      module: "IntegerCheck"
       status: proved
 acknowledgements: "Bernardo Recamán Santos, max-otc and the Left to Solve contributors, Stuart Anderson, and the Lean and Mathlib communities."

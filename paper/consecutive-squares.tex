@@ -166,9 +166,9 @@ Take one square of each side length $1,2,\dots,n$. Can they be divided into
 two or more groups so that each group tiles a rectangle and no group is a
 singleton? Bernardo Recamán Santos asked this question in 2019~\cite{1}.
 
-\thmbox{THEOREM}{For every sufficiently large integer $n$, such a partition exists.\leanend{Consecutive.all_large}
+\thmbox{THEOREM}{For every sufficiently large integer $n$, such a partition exists.
 The rectangles and all the squares can be placed with integer vertices and
-parallel axes.}
+parallel axes.\leanend{ConsecutiveInteger.all_large}}
 
 \par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering
 \begin{tikzpicture}[x=1mm,y=1mm]
@@ -256,7 +256,7 @@ the ranking rules of Section~3. This small example illustrates the geometry only
 We first use almost all sizes in blocks like this one. A supply of rectangles,
 each carrying one removable square, lets us finish the smaller sizes without
 duplicating any length. We prove that a supply with the required arithmetic
-properties exists. The \href{https://github.com/Sinity/consecutive-squares}{Lean proof} verifies the construction, including the two finite lists of dissections. It proves the first sentence of the theorem, with real coordinates; Section~12 shows that they are integers. The proof gives no practical estimate of the least possible $n$.
+properties exists. The \href{https://github.com/Sinity/consecutive-squares}{Lean proof} verifies the construction, including the two finite lists of dissections. It gives no practical estimate of the least possible $n$.
 
 \stitle{1}{A supply of removable squares}
 
@@ -913,7 +913,7 @@ Divide the cell by $G$, tile it by Lemma~1 with aspect bound $4K^2$, and multipl
 
 Each final side $x$ is a multiple of $t/D_k$, hence of $G/D_k$. So $x\ge N^{0.995}$, and no multiple of $x$ is in $S$: the weighted label is new. Moreover $x\le t\le 2KN/m\le N/(2K)$, and $x$ lies in $U$ modulo $Q$. This proves the weighted tiling lemma. In Lean it is \lean{weighted_of_refinements}, and \lean{eventually_weighted} adds the templates of Section~7. \pmark
 
-\emph{Integer coordinates.} In every tiling of a rectangle $[0,a]\times[0,b]$ by finitely many squares with integer sides, all coordinates are integers. A horizontal line that crosses the rectangle and avoids all vertices meets tiles that fill it from $0$ to $a$. So $a$, and the left coordinate of every tile it meets, are sums of integer sides. Every tile is met by such a line. Vertical lines give $b$ and the bottom coordinates. In Lean the squares lie in the rectangle, have disjoint interiors and the right total area, so they cover it.
+\emph{Integer coordinates.} In every tiling of a rectangle $[0,a]\times[0,b]$ by finitely many squares with integer sides, all coordinates are integers. A horizontal line that crosses the rectangle and avoids all vertices meets tiles that fill it from $0$ to $a$. So $a$, and the left coordinate of every tile it meets, are sums of integer sides. Every tile is met by such a line. Vertical lines give $b$ and the bottom coordinates. Lean rounds all coordinates down instead. As the sides are integers, the rounded squares still do not overlap, and comparing areas shows that they tile the same rectangle (\lean{exists_nat_tiling}).
 
 \subsection*{What two stronger theorems would give}
 
@@ -952,7 +952,7 @@ The square templates in \lean{astra-pattern-tiles.txt} include their
 source orders and pages~\cite{2}. Only the prime widths specified in
 Section~7 are used. All finite checks use exact integers.
 
-The Lean theorem \href{https://github.com/Sinity/consecutive-squares/blob/main/Solution.lean}{\texttt{Consecutive.all\_large}} proves eventual existence, with real coordinates; that they are integers is shown in Section~12, after the proof.
+The Lean theorem \href{https://github.com/Sinity/consecutive-squares/blob/main/IntegerCheck.lean}{\texttt{ConsecutiveInteger.all\_large}} is the theorem of this paper. It follows from \lean{Consecutive.all_large}, which has real coordinates, by the rounding described in Section~12.
 Sections~8--12 follow its argument and use its constants. The names in brackets after the lemmas are Lean theorems in the namespace \lean{Consecutive} or in a namespace inside it, mostly \lean{WeightedArith}. The coordinate checker alone
 verifies only the finite data.
 
@@ -971,5 +971,5 @@ in: Notes on analytic number theory.}
 
 \provenance{Sinity directed the project. OpenAI Codex and Anthropic Claude developed the
 construction and arguments. Codex produced the Lean formalization,
-the checker, Figures 1 and 2 and the first manuscript. Claude rewrote Sections 8 to 12 after the Lean proof, with changes in Sections 1 and 4 to 7, and drew Figure 3. No human mathematical review is claimed.}
+the checker, Figures 1 and 2 and the first manuscript. Claude rewrote Sections 8 to 12 after the Lean proof, with changes in Sections 1 and 4 to 7, drew Figure 3 and proved the step to integer coordinates in Lean. No human mathematical review is claimed.}
 \end{document}
