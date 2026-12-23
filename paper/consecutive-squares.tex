@@ -146,7 +146,7 @@
   \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
 \makeatother
 \hypersetup{pdftitle={Consecutive squares in disjoint rectangles},pdfsubject={A partition theorem for consecutive square sizes},pdfkeywords={squared rectangles, perfect dissections, Fibonacci numbers}}
-\field{TILINGS}\version{Version 2}\paperdate{22 December 2026}
+\field{TILINGS}\version{Version 3}\paperdate{23 December 2026}
 \shorttitle{Consecutive squares in disjoint rectangles}
 \footlinks{\hyperref[cert]{Finite certificates}\slashsep\hyperref[transfer]{Moving a square}}
 \newcommand{\Z}{\mathbb Z}
@@ -161,16 +161,16 @@
 \newcommand{\C}{\mathcal C}
 \newcommand{\point}[1]{\lead{#1}}
 \begin{document}
-\papertitle{Consecutive squares\\in disjoint rectangles}{Directed by Sinity. OpenAI Codex and Claude developed the proof, computations and text.}
+\papertitle{Consecutive squares\\in disjoint rectangles}{Directed by Sinity. Proofs, Lean code, computations and text by AI systems. No human mathematical review.}
 Take one square of each side length $1,2,\dots,n$. Can they be divided into
 two or more groups so that each group tiles a rectangle and no group is a
 singleton? Bernardo Recamán Santos asked this question in 2019~\cite{1}.
 
-\thmbox{THEOREM}{For every sufficiently large integer $n$, such a partition exists.
+\thmbox{THEOREM}{For every sufficiently large integer $n$, such a partition exists.\leanend{Consecutive.all_large}
 The rectangles and all the squares can be placed with integer vertices and
 parallel axes.}
 
-\begin{center}
+\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering
 \begin{tikzpicture}[x=1mm,y=1mm]
 \filldraw[draw=white,fill=paper,line width=0.45pt] (0.00000,3.91011) rectangle ++(3.91011,16.12921);
 \filldraw[draw=white,fill=paper,line width=0.45pt] (78.20225,12.21910) rectangle ++(8.79775,11.24157);
@@ -247,15 +247,16 @@ parallel axes.}
 \filldraw[draw=white,fill=jade,line width=0.68pt] (62.56180,62.56180) rectangle ++(12.21910,12.21910);
 \node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{9.8}{10.8}\selectfont] at (68.6713,68.6713) {50};
 \end{tikzpicture}
-\end{center}
+\par}\vspace{5pt}
 \figcaption{1}{A block of 25 sizes. The dark squares use every side from 46 to 70
 once. Pale rectangles show the boundary gaps. The two interior colours follow
 the ranking rules of Section~3. This small example illustrates the geometry only.}
+\end{minipage}\par\addvspace{4pt}
 
 We first use almost all sizes in blocks like this one. A supply of rectangles,
 each carrying one removable square, lets us finish the smaller sizes without
 duplicating any length. We prove that a supply with the required arithmetic
-properties exists. The \href{https://github.com/lefttosolve2/open-math-agents/pull/331009}{Lean proof} verifies the construction, including the two finite lists of dissections. It gives no practical estimate of the least possible $n$.
+properties exists. The \href{https://github.com/Sinity/consecutive-squares}{Lean proof} verifies the construction, including the two finite lists of dissections. It gives no practical estimate of the least possible $n$.
 
 \stitle{1}{A supply of removable squares}
 
@@ -469,7 +470,7 @@ rectangles of dimensions $h$ by $\ell$ surround it in a pinwheel. One is
 $[0,\ell]\times[0,h]$, and the others are its successive quarter-turns
 about the centre. Their sides are comparable to $n$ since $x<T=o(n)$.
 
-\begin{center}
+\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering
 \begin{tikzpicture}[x=1mm,y=1mm]
 \filldraw[draw=white,fill=jade,line width=0.2pt] (4.67441,55.44297) rectangle ++(5.95938,5.95938);
 \filldraw[draw=white,fill=jade,line width=0.2pt] (4.66578,33.00000) rectangle ++(5.42519,5.42519);
@@ -582,10 +583,11 @@ about the centre. Their sides are comparable to $n$ since $x<T=o(n)$.
 \node[inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{11}{12}\selectfont] at (108.7012,30.7012) {$x$};
 \node[anchor=center,inner sep=0pt,text=ink,font=\sffamily\fontsize{9}{10}\selectfont] at (108.701,-4.500) {A board for a missing size};
 \end{tikzpicture}
-\end{center}
+\par}\vspace{5pt}
 \figcaption{2}{A transfer. The upper part at left is the first certified donor,
 drawn to scale. Its bottom square can move into a gap on another board.
 The pinwheel at right is schematic. Only the central tile uses a new label.}
+\end{minipage}\par\addvspace{4pt}
 
 Split each axis of length $a$ of each pinwheel rectangle into three
 lengths $a_j=a/3+O(1)$ such that
@@ -755,7 +757,7 @@ Let $a$ be odd, $n>2a$ and $a\nmid n$. The square of side $F_n$ can be tiled by 
 This gives $H^2+1$ squares and $2H$ rectangles $F_{n-a}\times F_{n-2a}$. From a rectangle $F_{j+a}\times F_j$ with $j>a$ cut off $H$ squares of side $F_j$. What remains is $F_j\times F_{j-a}$, and we go on until we reach $F_{a+b}\times F_b$ with $0<b<a$. This last piece is cut into unit squares, of index 1.
 One rectangle uses each index at most $R_0=\max(H,F_{2a}F_a)$ times, so $R=2HR_0+1$ is enough. For $a=3$ we have $H=4$ and $b=1$, the last piece has $F_4F_1=3$ units, and $R=2\cdot4\cdot4+1=33$. \pmark
 
-\begin{center}
+\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering
 \begin{tikzpicture}[x=1.12mm,y=1.12mm,line join=miter]
 \foreach \i in {0,...,3}\foreach \j in {0,...,3}
   \filldraw[draw=white,fill=sea,line width=.8pt] (13*\i,13*\j) rectangle ++(13,13);
@@ -773,8 +775,9 @@ One rectangle uses each index at most $R_0=\max(H,F_{2a}F_a)$ times, so $R=2HR_0
 \filldraw[fill=jade,draw=white] (62,28) rectangle ++(4,4); \node[anchor=west,font=\sffamily\small] at (68,30) {$F_4=3$: 33 squares};
 \filldraw[fill=lacquer,draw=white] (62,20) rectangle ++(4,4); \node[anchor=west,font=\sffamily\small] at (68,22) {$F_1=1$: 24 squares};
 \end{tikzpicture}
-\end{center}
+\par}\vspace{5pt}
 \figcaption{3}{Lemma~2 for $a=3$ and $n=10$, drawn to scale. Only the sizes $F_7,F_4,F_1$ occur, and none more than 33 times.}
+\end{minipage}\par\addvspace{4pt}
 
 \subsection*{Roots, flags and words}
 
@@ -942,20 +945,18 @@ of $F_i/F_j$ is at least $F_{200}$. The checker confirms that
 $F_{200}>2010^2\max_s s$. This exceeds the reduced numerator of $td/(sc)$.
 The remaining case follows by symmetry. This proves (4).\pmark
 
-\subsection*{Reproduction and attribution}
+\subsection*{Reproduction}
 
 Run \lean{python3 verify.py} beside the two coordinate files.
 The square templates in \lean{astra-pattern-tiles.txt} include their
 source orders and pages~\cite{2}. Only the prime widths specified in
 Section~7 are used. All finite checks use exact integers.
 
-The Lean theorem \href{https://github.com/Sinity/open-math-agents/blob/402aad08b2d43f25131dde5879e257a6815d5022/proofs/mo-332294.lean\#L7385}{\texttt{Consecutive.all\_large}} proves eventual existence.
+The Lean theorem \href{https://github.com/Sinity/consecutive-squares/blob/main/Solution.lean}{\texttt{Consecutive.all\_large}} proves eventual existence, with real coordinates; that they are integers is shown in Section~12, after the proof.
 Sections~8--12 follow its argument and use its constants. The names in brackets after the lemmas are Lean theorems in the namespace \lean{Consecutive} or in a namespace inside it, mostly \lean{WeightedArith}. The coordinate checker alone
-verifies only the finite data. Sinity
-directed the project. OpenAI Codex and Anthropic Claude developed the
-construction and arguments. Codex produced the Lean formalization,
-the checker, Figures 1 and 2 and the first manuscript. Claude rewrote Sections 8 to 12 after the Lean proof, with changes in Sections 1 and 4 to 7, and drew Figure 3.
+verifies only the finite data.
 
+\enlargethispage{2\baselineskip}
 \references
 \bibentry{1}{B.~Recamán Santos, \href{https://mathoverflow.net/questions/332294}{\emph{Tiling rectangles using all squares of sides
 1, 2, 3, \ldots, $n$}}, MathOverflow, 2019.}
@@ -967,4 +968,8 @@ the checker, Figures 1 and 2 and the first manuscript. Claude rewrote Sections 8
 Fibonacci Quart. \textbf{39}(5) (2001), 439--443, \href{https://doi.org/10.1080/00150517.2001.12428701}{doi:10.1080/00150517.2001.12428701}.}
 \bibentry{4}{K.~S.~Kedlaya, \href{https://kskedlaya.org/ant/chap-primes-in-ap.html}{\emph{Primes in arithmetic progressions}},
 in: Notes on analytic number theory.}
+
+\provenance{Sinity directed the project. OpenAI Codex and Anthropic Claude developed the
+construction and arguments. Codex produced the Lean formalization,
+the checker, Figures 1 and 2 and the first manuscript. Claude rewrote Sections 8 to 12 after the Lean proof, with changes in Sections 1 and 4 to 7, and drew Figure 3. No human mathematical review is claimed.}
 \end{document}
