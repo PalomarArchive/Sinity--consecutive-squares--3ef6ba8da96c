@@ -1,9 +1,10 @@
 {
   "challenge_module": "Challenge",
-  "solution_module": "Solution",
+  "solution_module": "IntegerCheck",
   "theorem_names": [
     "Consecutive.all_large",
-    "OMA.solution"
+    "OMA.solution",
+    "ConsecutiveInteger.all_large"
   ],
   "definition_names": [],
   "permitted_axioms": [

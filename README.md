@@ -20,7 +20,7 @@ The remaining large sizes are arranged in grids with narrow gaps at the edges, a
 
 ## Verification
 
-`Challenge.lean` states the result with real coordinates: each group lies in its rectangle, the squares have pairwise disjoint interiors, and the areas agree. `Solution.lean` proves `Consecutive.all_large` (every sufficiently large *n*) and `OMA.solution` (some *n* > 2). `IntegerCheck.lean` states and proves the first of these with natural-number coordinates (`ConsecutiveInteger.all_large`): by `Integer.lean`, squares with integer sides that tile a rectangle can also be placed at integer coordinates in it. The repository pins Lean and Mathlib 4.37.1.
+`Challenge.lean` states the result with real coordinates, and at the end with integer coordinates: each group lies in its rectangle, the squares have pairwise disjoint interiors, and the areas agree. `Solution.lean` proves `Consecutive.all_large` (every sufficiently large *n*) and `OMA.solution` (some *n* > 2). `IntegerCheck.lean` states and proves the first of these with natural-number coordinates (`ConsecutiveInteger.all_large`): by `Integer.lean`, squares with integer sides that tile a rectangle can also be placed at integer coordinates in it. The repository pins Lean and Mathlib 4.37.1.
 
 ```sh
 lake exe cache get
@@ -28,7 +28,7 @@ lake build
 lake env comparator comparator.json   # or the Palomar submission workflow
 ```
 
-Comparator accepted the two theorems in `Solution.lean` locally with the Lean kernel, con-ron and NanoDa, using only `propext`, `Classical.choice` and `Quot.sound`. The single-file version of the same proof also passed the [Left to Solve checker](https://github.com/lefttosolve2/open-math-agents/actions/runs/50759479981).
+On 23 December 2026 we checked all three theorems, `Consecutive.all_large`, `OMA.solution` and `ConsecutiveInteger.all_large`, on our own machine. Comparator compared them with `Challenge.lean` and accepted the proofs with Lean's kernel, and the independent checkers NanoDa and con-ron accepted the exported proofs. They use only `propext`, `Classical.choice` and `Quot.sound`. The single-file version of the same proof also passed the [Left to Solve checker](https://github.com/lefttosolve2/open-math-agents/actions/runs/50759479981).
 
 Sections 8 to 12 of the paper follow the Lean proof and use its constants. They need neither primes in arithmetic progressions nor primitive divisors. A remark at the end of Section 12 sketches what these two theorems would add; it is not in Lean.
 
