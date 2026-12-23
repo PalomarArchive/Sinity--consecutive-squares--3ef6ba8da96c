@@ -34,6 +34,15 @@ Sections 8 to 12 of the paper follow the Lean proof and use its constants. They 
 
 `python3 paper/verify.py` independently checks the finite inputs with exact integers and the standard library only: the square templates, the three donor rectangles, and the separation conditions of Sections 7 and 13. For Section 7 it checks the 66 templates per palette used in the proof, and also a second, greedy choice that the proof does not need. It ends with `All finite checks passed.`
 
+## Related projects
+
+- [One square of each size](https://github.com/Sinity/one-square-of-each-size): one square of each side 1, 2, 3, … tiles a quarter-plane and a half-plane.
+- [More tilings by different squares](https://github.com/Sinity/more-square-tilings): unbounded regions, prescribed multiplicities, surfaces, and the squares 1, …, *n* in a small square.
+- [The small squares cannot stay together](https://github.com/Sinity/connected-squares): in a tiling of the plane by different squares, the squares 1, …, *n* cannot be connected for every *n* ≤ 25.
+- [Every triangle twice](https://github.com/Sinity/triangle-tilings): the plane tiled by equilateral triangles of sides 1, 2, 3, …, each side exactly twice.
+- [Odd tiles in a perfect squared square](https://github.com/Sinity/odd-tiles): if the sides have gcd 1, at least eight tiles are odd, and at least nine if the side of the square is odd.
+- [The tile gcd of perfect squared squares](https://github.com/Sinity/tile-gcd): deleting up to seven tiles never changes the gcd of the sides.
+
 ## Sources and contributions
 
 - Bernardo Recamán Santos posed the question in 2019. The definition of `Tiles` and the existential statement are max-otc's Left to Solve formalization.
