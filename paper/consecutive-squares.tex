@@ -256,7 +256,7 @@ the ranking rules of Section~3. This small example illustrates the geometry only
 We first use almost all sizes in blocks like this one. A supply of rectangles,
 each carrying one removable square, lets us finish the smaller sizes without
 duplicating any length. We prove that a supply with the required arithmetic
-properties exists. The \href{https://github.com/Sinity/consecutive-squares}{Lean proof} verifies the construction, including the two finite lists of dissections. It gives no practical estimate of the least possible $n$.
+properties exists. The \href{https://github.com/Sinity/consecutive-squares}{Lean proof} verifies the construction, including the two finite lists of dissections. It proves the first sentence of the theorem, with real coordinates; Section~12 shows that they are integers. The proof gives no practical estimate of the least possible $n$.
 
 \stitle{1}{A supply of removable squares}
 
@@ -913,7 +913,7 @@ Divide the cell by $G$, tile it by Lemma~1 with aspect bound $4K^2$, and multipl
 
 Each final side $x$ is a multiple of $t/D_k$, hence of $G/D_k$. So $x\ge N^{0.995}$, and no multiple of $x$ is in $S$: the weighted label is new. Moreover $x\le t\le 2KN/m\le N/(2K)$, and $x$ lies in $U$ modulo $Q$. This proves the weighted tiling lemma. In Lean it is \lean{weighted_of_refinements}, and \lean{eventually_weighted} adds the templates of Section~7. \pmark
 
-All coordinates are integers. A horizontal line through a tile that avoids all vertices gives its left coordinate as a sum of integer sides, and vertical lines give the bottom coordinate.
+\emph{Integer coordinates.} In every tiling of a rectangle $[0,a]\times[0,b]$ by finitely many squares with integer sides, all coordinates are integers. A horizontal line that crosses the rectangle and avoids all vertices meets tiles that fill it from $0$ to $a$. So $a$, and the left coordinate of every tile it meets, are sums of integer sides. Every tile is met by such a line. Vertical lines give $b$ and the bottom coordinates. In Lean the squares lie in the rectangle, have disjoint interiors and the right total area, so they cover it.
 
 \subsection*{What two stronger theorems would give}
 
@@ -956,7 +956,7 @@ The Lean theorem \href{https://github.com/Sinity/consecutive-squares/blob/main/S
 Sections~8--12 follow its argument and use its constants. The names in brackets after the lemmas are Lean theorems in the namespace \lean{Consecutive} or in a namespace inside it, mostly \lean{WeightedArith}. The coordinate checker alone
 verifies only the finite data.
 
-\enlargethispage{2\baselineskip}
+\newpage
 \references
 \bibentry{1}{B.~Recamán Santos, \href{https://mathoverflow.net/questions/332294}{\emph{Tiling rectangles using all squares of sides
 1, 2, 3, \ldots, $n$}}, MathOverflow, 2019.}

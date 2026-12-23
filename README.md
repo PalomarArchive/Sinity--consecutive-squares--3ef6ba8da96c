@@ -20,7 +20,7 @@ The remaining large sizes are arranged in grids with narrow gaps at the edges, a
 
 ## Verification
 
-`Challenge.lean` states the result with real coordinates: each group lies in its rectangle, the squares have pairwise disjoint interiors, and the areas agree. `Solution.lean` proves `Consecutive.all_large` (every sufficiently large *n*) and `OMA.solution` (some *n* > 2). The repository pins Lean and Mathlib 4.37.1.
+`Challenge.lean` states the result with real coordinates: each group lies in its rectangle, the squares have pairwise disjoint interiors, and the areas agree. The paper also shows that all coordinates are integers; this is not in Lean. `Solution.lean` proves `Consecutive.all_large` (every sufficiently large *n*) and `OMA.solution` (some *n* > 2). The repository pins Lean and Mathlib 4.37.1.
 
 ```sh
 lake exe cache get
