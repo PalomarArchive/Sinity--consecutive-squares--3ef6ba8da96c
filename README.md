@@ -2,7 +2,7 @@
 
 [Paper, version 3 (PDF)](paper/consecutive-squares.pdf) · [Statement](Challenge.lean) · [Lean proof](Solution.lean) · [Provenance](formalization.yaml) · [Original question](https://mathoverflow.net/questions/332294) · [Left to Solve submission](https://github.com/lefttosolve2/open-math-agents/pull/331009)
 
-[Hexagon 2612.05604](https://hexagonmath.org/2612.05604) · [Diderot](https://projectdiderot.com/papers/e4f3ca4d-0ffc-45c2-b251-124049452dcb) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000118&version=1). Since version 2 the paper prints the proof that Lean checks. The first version cited two theorems from the literature that the proof does not need.
+[Hexagon 2612.05604](https://hexagonmath.org/2612.05604) · [Diderot](https://projectdiderot.com/papers/50d5556e-41c4-4dbe-96f1-a4bb39822382) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000118&version=1). Diderot has version 3 of the paper, Hexagon version 2 until version 3 appears there. Since version 2 the paper prints the proof that Lean checks. The first version cited two theorems from the literature that the proof does not need.
 
 Take exactly one square of each side length from 1 through *n*. Bernardo Recamán Santos asked whether, for some *n* greater than two, these squares can be split into at least two groups, each containing at least two squares and each tiling a rectangle.
 
